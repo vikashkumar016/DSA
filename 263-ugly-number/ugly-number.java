@@ -1,6 +1,6 @@
 class Solution {
     public boolean isUgly(int n) {
-          if (n <= 0) {
+        if (n <= 0) {
             return false; // ugly numbers must be positive
         }
 
@@ -10,7 +10,6 @@ class Solution {
                 n /= p;
             }
         }
-
-        return n == 1; // if we reduced n to 1, it's ugly
+        return n==1;
     }
 }
