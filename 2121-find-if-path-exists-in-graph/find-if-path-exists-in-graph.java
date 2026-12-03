@@ -14,31 +14,23 @@ class Solution {
             adj.get(u).add(v);
             adj.get(v).add(u);
         }
-
-        boolean[] vis = new boolean[n];
-
-        Queue<Integer> q = new LinkedList<>();
-
-        q.offer(source);
-        vis[source] = true;
-
-        while(!q.isEmpty()) {
-
-            int node = q.poll();
-
-            if(node == destination) {
-                return true;
+      Queue<Integer>q=new LinkedList<>();
+      boolean[] vis= new boolean[n];
+       q.offer(source);
+       vis[source]=true;
+       while(!q.isEmpty()){
+          int node=q.poll();
+          if(node==destination){
+            return true;
+          }
+          for(int i:adj.get(node)){
+            if(!vis[i]){
+            vis[i]=true;
+            q.offer(i);
             }
-
-            for(int num : adj.get(node)) {
-
-                if(!vis[num]) {
-                    vis[num] = true;
-                    q.offer(num);
-                }
-            }
-        }
-
+          }
+       }
+       
         return false;
     }
 }
