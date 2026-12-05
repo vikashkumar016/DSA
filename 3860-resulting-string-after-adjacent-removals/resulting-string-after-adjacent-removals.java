@@ -1,27 +1,27 @@
 class Solution {
     public String resultingString(String s) {
-        Stack<Character>stack= new Stack<>();
-        StringBuilder sb= new StringBuilder();
-        int n=s.length();
-        for(int i=0;i<n;i++){
-            char curr=s.charAt(i);
+      StringBuilder sb = new StringBuilder();
 
-            if (!stack.isEmpty()) {
+        for (int i = 0; i < s.length(); i++) {
 
-                char prev = stack.peek();
+            char curr = s.charAt(i);
+
+            if (sb.length() > 0) {
+
+                char prev = sb.charAt(sb.length() - 1);
 
                 if ((prev - 'a' + 1) % 26 == (curr - 'a') % 26 ||
                     (curr - 'a' + 1) % 26 == (prev - 'a') % 26) {
 
-                    stack.pop();
+                    sb.deleteCharAt(sb.length() - 1);
                     continue;
                 }
             }
-            stack.push(curr);
+
+            sb.append(curr);
         }
-        for(char ch:stack){
-            sb.append(ch);
-        }
+
         return sb.toString();
+
     }
 }
