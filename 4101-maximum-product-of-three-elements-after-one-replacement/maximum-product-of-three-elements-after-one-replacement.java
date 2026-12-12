@@ -1,22 +1,15 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        int n=nums.length;
-        for(int i=0;i<nums.length;i++){
-            if(nums[i]<0){
-                nums[i]=-nums[i];
-            }
-        }
-      int first=Integer.MIN_VALUE;
-      int second=Integer.MIN_VALUE;
-      for(int i=0;i<n;i++){
-        if(nums[i]>first){
-            second=first;
-            first=nums[i];
-        }
-        else if(nums[i]>second){
-            second=nums[i];
-        }
-      }
-      return (long) first*second*100000L;
+        int n = nums.length;
+        Arrays.sort(nums);
+        
+        long twoLargestPos = (long) nums[n - 1] * nums[n - 2];
+        long twoSmallestNeg = (long) nums[0] * nums[1];
+        
+        // Also check one from each end in case there is only 1 large positive and 1 large negative
+        long mixed = Math.abs((long) nums[0] * nums[n - 1]);
+        
+        long bestPair = Math.max(mixed, Math.max(twoLargestPos, twoSmallestNeg));
+        return bestPair * 100000L;
     }
 }
