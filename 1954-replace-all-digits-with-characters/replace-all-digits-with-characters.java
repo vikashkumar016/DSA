@@ -1,27 +1,22 @@
 class Solution {
     public String replaceDigits(String s) {
-      String ans = "";
-
-        for (int i = 0; i < s.length(); i++) {
-
-            // even index -> letter
-            if (i % 2 == 0) {
-                ans += s.charAt(i);
-            }
-
-            // odd index -> digit
-            else {
-
-                char prev = s.charAt(i - 1);
-
-                int shift = s.charAt(i) - '0';
-
-                char newChar = (char)(prev + shift);
-
-                ans += newChar;
-            }
+        int n=s.length();
+        if(n<2){
+            return s;
         }
-
-        return ans;
+        StringBuilder sb = new StringBuilder();
+     for(int i=0;i<n;i++){
+        char ch=s.charAt(i);
+        if(Character.isLetter(ch)){
+            sb.append(ch);
+        }
+        else {
+       char lastChar=sb.charAt(sb.length()-1);
+       int num=s.charAt(i)-'0';
+       char str= (char) (lastChar + num);
+       sb.append(str);
+        }
+     }   
+     return sb.toString();
     }
 }
