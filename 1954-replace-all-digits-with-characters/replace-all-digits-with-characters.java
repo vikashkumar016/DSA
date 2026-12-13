@@ -1,9 +1,9 @@
 class Solution {
     public String replaceDigits(String s) {
         int n=s.length();
-        if(n<2){
-            return s;
-        }
+        // if(n<2){
+        //     return s;
+        // }
         StringBuilder sb = new StringBuilder();
      for(int i=0;i<n;i++){
         char ch=s.charAt(i);
