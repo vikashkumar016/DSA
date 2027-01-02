@@ -1,20 +1,26 @@
 class Solution {
     public int secondHighest(String s) {
-   TreeSet<Integer> set = new TreeSet<>();
+
+        int max = -1;
+        int second = -1;
 
         for (char ch : s.toCharArray()) {
+
             if (Character.isDigit(ch)) {
-                set.add(ch - '0');
+
+                int digit = ch - '0';
+
+                if (digit > max) {
+                    second = max;
+                    max = digit;
+                }
+
+                else if (digit < max && digit > second) {
+                    second = digit;
+                }
             }
         }
 
-        if (set.size() < 2) {
-            return -1;
-        }
-
-        set.pollLast();
-
-        return set.last();
-
+        return second;
     }
 }
